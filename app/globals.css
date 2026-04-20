@@ -48,23 +48,23 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
+    --background: oklch(0.975 0 0);
     --foreground: oklch(0.145 0 0);
     --card: oklch(1 0 0);
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
+    --primary: oklch(0.18 0 0);
     --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
+    --secondary: oklch(0.96 0 0);
     --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
+    --muted: oklch(0.95 0 0);
+    --muted-foreground: oklch(0.5 0 0);
+    --accent: oklch(0.95 0 0);
     --accent-foreground: oklch(0.205 0 0);
     --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
+    --border: oklch(0.92 0 0);
+    --input: oklch(0.92 0 0);
     --ring: oklch(0.708 0 0);
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
@@ -83,19 +83,19 @@
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
+    --background: oklch(0.11 0 0);
     --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
+    --card: oklch(0.17 0 0);
     --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
+    --popover: oklch(0.17 0 0);
     --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
+    --primary: oklch(0.92 0 0);
+    --primary-foreground: oklch(0.18 0 0);
+    --secondary: oklch(0.22 0 0);
     --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
+    --muted: oklch(0.22 0 0);
+    --muted-foreground: oklch(0.72 0 0);
+    --accent: oklch(0.22 0 0);
     --accent-foreground: oklch(0.985 0 0);
     --destructive: oklch(0.704 0.191 22.216);
     --border: oklch(1 0 0 / 10%);
@@ -119,11 +119,20 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
+    transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow;
+    transition-duration: 200ms;
+    transition-timing-function: ease;
+  }
   body {
     @apply bg-background text-foreground;
-    }
+    font-feature-settings: "cv11" on, "ss01" on;
+    -webkit-font-smoothing: antialiased;
+  }
   html {
     @apply font-sans;
-    }
+    font-family: -apple-system, "SF Pro Display", "SF Pro Text", var(--font-sans), Inter, system-ui, sans-serif;
+  }
+  h1, h2, h3, h4 {
+    letter-spacing: -0.01em;
+  }
 }
